@@ -25,10 +25,13 @@
 
 It is delivered as a **layered Spring Boot REST API** with a **React + TypeScript single-page application**, backed by **PostgreSQL** (or **H2** for local development) and an optional **Redis** cache.
 
+> **Repository layout:** the deployable application lives in the [`Campus-Research-X/`](./Campus-Research-X) folder. This root README mirrors the [application README](./Campus-Research-X/README.md) and adds the repository-level structure.
+
 ---
 
 ## Table of Contents
 
+- [Repository Layout](#repository-layout)
 - [Features](#features)
 - [Technology Stack](#technology-stack)
 - [System Architecture](#system-architecture)
@@ -48,6 +51,26 @@ It is delivered as a **layered Spring Boot REST API** with a **React + TypeScrip
 - [Deployment](#deployment)
 - [Security Notes](#security-notes)
 - [License](#license)
+
+---
+
+## Repository Layout
+
+```text
+CAMPUS-RESEARCH-X/                  GitHub repository root
+├── Campus-Research-X/              Deployable application
+│   ├── backend/                    Spring Boot REST API
+│   ├── frontend/                   React + TypeScript SPA
+│   ├── database/                   PostgreSQL schema + seed
+│   ├── docs/                       Architecture, API, ER diagrams
+│   ├── postman/                    API collection
+│   ├── scripts/                    Dev & test scripts
+│   ├── uploads/                    Local document storage
+│   ├── README.md                   Application README
+│   └── LICENSE
+├── README.md                       This file
+└── LICENSE
+```
 
 ---
 
@@ -307,7 +330,7 @@ erDiagram
     }
 ```
 
-> Full schema: [`database/schema.sql`](./database/schema.sql) &nbsp;|&nbsp; Deep dive: [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) and [`docs/ER-DIAGRAM.md`](./docs/ER-DIAGRAM.md)
+> Full schema: [`Campus-Research-X/database/schema.sql`](./Campus-Research-X/database/schema.sql) &nbsp;|&nbsp; Deep dive: [`Campus-Research-X/docs/ARCHITECTURE.md`](./Campus-Research-X/docs/ARCHITECTURE.md) and [`Campus-Research-X/docs/ER-DIAGRAM.md`](./Campus-Research-X/docs/ER-DIAGRAM.md)
 
 ---
 
@@ -361,7 +384,7 @@ psql --version     # PostgreSQL 16 (optional)
 
 ```bash
 git clone https://github.com/Njbalamani/CAMPUS-RESEARCH-X.git
-cd CAMPUS-RESEARCH-X
+cd CAMPUS-RESEARCH-X/Campus-Research-X
 ```
 
 ### 1. Backend dependencies
@@ -369,21 +392,21 @@ cd CAMPUS-RESEARCH-X
 **Windows**
 
 ```powershell
-cd backend
+cd Campus-Research-X\backend
 .\mvnw.cmd clean install -DskipTests
 ```
 
 **macOS / Linux**
 
 ```bash
-cd backend
+cd Campus-Research-X/backend
 ./mvnw clean install -DskipTests
 ```
 
 ### 2. Frontend dependencies
 
 ```bash
-cd frontend
+cd Campus-Research-X/frontend
 npm install
 ```
 
@@ -394,13 +417,13 @@ npm install
 The default `local` profile uses an in-memory H2 database in PostgreSQL compatibility mode and auto-seeds demo data.
 
 ```powershell
-cd backend
+cd Campus-Research-X\backend
 .\mvnw.cmd spring-boot:run
 ```
 
 ```bash
 # macOS / Linux
-cd backend
+cd Campus-Research-X/backend
 ./mvnw spring-boot:run
 ```
 
@@ -416,14 +439,14 @@ H2 connection: JDBC URL `jdbc:h2:mem:campusresearchx`, user `sa`, empty password
 ### Start the frontend
 
 ```powershell
-cd frontend
+cd Campus-Research-X\frontend
 Copy-Item .env.example .env
 npm run dev
 ```
 
 ```bash
 # macOS / Linux
-cd frontend
+cd Campus-Research-X/frontend
 cp .env.example .env
 npm run dev
 ```
@@ -456,12 +479,12 @@ $env:DOCUMENT_STORAGE_PATH  = "../uploads"
 **3. Run the backend**
 
 ```powershell
-cd backend
+cd Campus-Research-X\backend
 $env:SPRING_PROFILES_ACTIVE = "postgres"
 .\mvnw.cmd spring-boot:run
 ```
 
-> The `postgres` profile defaults to `ddl-auto=update`. Set `DDL_AUTO=validate` to validate against a managed schema. [`database/schema.sql`](./database/schema.sql) is a standalone reference schema and is **not** applied automatically.
+> The `postgres` profile defaults to `ddl-auto=update`. Set `DDL_AUTO=validate` to validate against a managed schema. [`Campus-Research-X/database/schema.sql`](./Campus-Research-X/database/schema.sql) is a standalone reference schema and is **not** applied automatically.
 
 ---
 
@@ -485,7 +508,7 @@ $env:SPRING_PROFILES_ACTIVE = "postgres"
 | `REDIS_HOST` / `REDIS_PORT` | `localhost` / `6379` | Redis connection (redis profile) |
 | `VITE_API_URL` | `http://localhost:8080/api` | Frontend → API base URL |
 
-> Copy [`.env.example`](./.env.example) to `.env` and replace every secret before any non-local deployment.
+> Copy [`Campus-Research-X/.env.example`](./Campus-Research-X/.env.example) to `.env` and replace every secret before any non-local deployment.
 
 ---
 
@@ -520,7 +543,7 @@ All protected endpoints require:
 Authorization: Bearer <accessToken>
 ```
 
-A ready-to-import Postman collection is provided at [`postman/CampusResearchX.postman_collection.json`](./postman/CampusResearchX.postman_collection.json). See the full [API guide](./docs/API.md).
+A ready-to-import Postman collection is provided at [`Campus-Research-X/postman/CampusResearchX.postman_collection.json`](./Campus-Research-X/postman/CampusResearchX.postman_collection.json). See the full [API guide](./Campus-Research-X/docs/API.md).
 
 ---
 
@@ -529,20 +552,20 @@ A ready-to-import Postman collection is provided at [`postman/CampusResearchX.po
 Backend tests run against H2 with the `test` profile (no cache):
 
 ```powershell
-cd backend
+cd Campus-Research-X\backend
 .\mvnw.cmd test
 ```
 
 ```bash
 # macOS / Linux
-cd backend
+cd Campus-Research-X/backend
 ./mvnw test
 ```
 
 Frontend type-checking and production build:
 
 ```bash
-cd frontend
+cd Campus-Research-X/frontend
 npm run typecheck
 npm run build
 ```
@@ -550,8 +573,8 @@ npm run build
 Convenience scripts are also available:
 
 ```powershell
-./scripts/dev.ps1    # start backend + frontend
-./scripts/test.ps1   # run backend + frontend checks
+./Campus-Research-X/scripts/dev.ps1    # start backend + frontend
+./Campus-Research-X/scripts/test.ps1   # run backend + frontend checks
 ```
 
 ---
@@ -560,12 +583,12 @@ Convenience scripts are also available:
 
 ```bash
 # Backend fat JAR
-cd backend
+cd Campus-Research-X/backend
 ./mvnw clean package -DskipTests
 # -> target/campusresearchx-backend-1.0.0.jar
 
 # Frontend static bundle
-cd frontend
+cd Campus-Research-X/frontend
 npm run build
 # -> dist/
 ```
@@ -573,60 +596,63 @@ npm run build
 Run the backend JAR:
 
 ```bash
-java -jar backend/target/campusresearchx-backend-1.0.0.jar
+java -jar Campus-Research-X/backend/target/campusresearchx-backend-1.0.0.jar
 ```
 
-Serve `frontend/dist` behind any static host or reverse proxy (Nginx, Caddy, CDN).
+Serve `Campus-Research-X/frontend/dist` behind any static host or reverse proxy (Nginx, Caddy, CDN).
 
 ---
 
 ## Project Structure
 
-```
-Campus-Research-X/
-├── backend/                     Spring Boot API (Java 21)
-│   ├── mvnw / mvnw.cmd          Maven wrapper
-│   ├── pom.xml
-│   └── src/main/java/com/campusresearchx/crx/
-│       ├── auth, users, departments, researchers
-│       ├── projects, grants, budgets, funding, milestones
-│       ├── publications, patents, collaborations
-│       ├── documents, notifications, analytics, audit
-│       └── common, config
-├── frontend/                    React + TypeScript + Vite SPA
-│   └── src/
-│       ├── components, context, pages, services, types, utils
-├── database/
-│   ├── schema.sql               PostgreSQL reference schema
-│   └── seed.sql                 Synthetic reference seed data
-├── docs/
-│   ├── ARCHITECTURE.md          System architecture
-│   ├── API.md                   Endpoint reference
-│   ├── DEPLOYMENT.md            Deployment guide
-│   └── ER-DIAGRAM.md            Entity relationship model
-├── postman/                     Postman collection
-├── scripts/                     Dev & test helper scripts
-├── uploads/                     Default document storage
-├── .env.example
-├── CONTRIBUTING.md
-├── SECURITY.md
-├── CHANGELOG.md
-├── LICENSE
-└── README.md
+```text
+CAMPUS-RESEARCH-X/                     Repository root
+├── Campus-Research-X/                 Deployable application (Java + React)
+│   ├── backend/                       Spring Boot API (Java 21)
+│   │   ├── mvnw / mvnw.cmd            Maven wrapper
+│   │   ├── pom.xml
+│   │   └── src/main/java/com/campusresearchx/crx/
+│   │       ├── auth, users, departments, researchers
+│   │       ├── projects, grants, budgets, funding, milestones
+│   │       ├── publications, patents, collaborations
+│   │       ├── documents, notifications, analytics, audit
+│   │       └── common, config
+│   ├── frontend/                      React + TypeScript + Vite SPA
+│   │   └── src/
+│   │       ├── components, context, pages, services, types, utils
+│   ├── database/
+│   │   ├── schema.sql                 PostgreSQL reference schema
+│   │   └── seed.sql                   Synthetic reference seed data
+│   ├── docs/
+│   │   ├── ARCHITECTURE.md            System architecture
+│   │   ├── API.md                     Endpoint reference
+│   │   ├── DEPLOYMENT.md              Deployment guide
+│   │   └── ER-DIAGRAM.md              Entity relationship model
+│   ├── postman/                       Postman collection
+│   ├── scripts/                       Dev & test helper scripts
+│   ├── uploads/                       Default document storage
+│   ├── .env.example
+│   ├── CONTRIBUTING.md
+│   ├── SECURITY.md
+│   ├── CHANGELOG.md
+│   ├── README.md                      Application README
+│   └── LICENSE
+├── README.md                          This file
+└── LICENSE
 ```
 
 ---
 
 ## Deployment
 
-Docker, PostgreSQL, reverse-proxy and environment guidance is documented in the [Deployment Guide](./docs/DEPLOYMENT.md). Key points:
+Docker, PostgreSQL, reverse-proxy and environment guidance is documented in the [Deployment Guide](./Campus-Research-X/docs/DEPLOYMENT.md). Key points:
 
 - Use the `postgres` profile with a strong `JWT_SECRET`.
 - Set `CORS_ALLOWED_ORIGINS` to your real frontend origin.
 - Mount a persistent volume for `DOCUMENT_STORAGE_PATH`.
 - Enable the `redis` profile for a shared cache across nodes.
 - Run behind TLS (Nginx / Caddy / load balancer).
-- Review [SECURITY.md](./SECURITY.md) before going live.
+- Review [SECURITY.md](./Campus-Research-X/SECURITY.md) before going live.
 
 ---
 
