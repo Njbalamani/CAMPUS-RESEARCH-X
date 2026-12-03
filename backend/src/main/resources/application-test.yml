@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:campusresearchx-test;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+  cache:
+    type: none
+
+app:
+  jwt:
+    secret: CampusResearchX-Test-Secret-Key-That-Is-Long-Enough-For-HS256-Signing-1234567890
+    access-token-minutes: 15
+    refresh-token-days: 7
+  documents:
+    storage-path: ${java.io.tmpdir}/campusresearchx-test-uploads
+  cors:
+    allowed-origins: http://localhost:5173
